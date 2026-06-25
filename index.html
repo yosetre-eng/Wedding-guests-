@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="החתונה">
+<title>החתונה של יוסף ואגם 💍</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #9E7840;
+    --cream: #FBF7F0;
+    --cream-dark: #F0E8D8;
+    --dark: #2C2416;
+    --dark-mid: #5C4A2A;
+    --text: #3D3020;
+    --text-light: #8B7355;
+    --white: #FFFFFF;
+    --green: #4A7C59;
+    --green-light: #E8F3EC;
+    --red: #C0392B;
+    --red-light: #FDECEA;
+    --blue: #2C6E9E;
+    --blue-light: #E8F2FA;
+    --shadow: 0 2px 12px rgba(44,36,22,0.10);
+    --shadow-lg: 0 8px 32px rgba(44,36,22,0.15);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+    color: var(--gold-light);
+    padding: 20px 16px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(44,36,22,0.3);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .app-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+  .app-subtitle {
+    font-size: 11px;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+  .header-icon { font-size: 28px; }
+
+  /* ===== NAV TABS ===== */
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: var(--gold-light);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab.active {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    background: var(--white);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .stats-bar::-webkit-scrollbar { display: none; }
+  .stat-chip {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--cream);
+    color: var(--text);
+  }
+  .stat-chip .num { font-size: 15px; font-weight: 700; }
+  .stat-chip.total { background: var(--dark); color: var(--gold-light); }
+  .stat-chip.confirmed { background: var(--green-light); color: var(--green); }
+  .stat-chip.pending { background: #FFF8E1; color: #F57F17; }
+  .stat-chip.declined { background: var(--red-light); color: var(--red); }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+  /* ===== SECTION HEADERS ===== */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: var(--gold); color: var(--dark); }
+  .btn-gold:hover { background: var(--gold-dark); color: var(--white); }
+  .btn-dark { background: var(--dark); color: var(--gold-light); }
+  .btn-outline { background: transparent; color: var(--gold-dark); border: 1.5px solid var(--gold); }
+  .btn-green { background: var(--green); color: white; }
+  .btn-red { background: var(--red); color: white; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+  .btn-full { width: 100%; }
+  .btn-icon { padding: 8px; border-radius: 50%; aspect-ratio: 1; }
+
+  /* ===== ADD BUTTONS ===== */
+  .add-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .add-btn-card {
+    background: var(--white);
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+  .add-btn-card:active { transform: scale(0.97); background: var(--cream); }
+  .add-btn-card .icon { font-size: 28px; margin-bottom: 6px; }
+  .add-btn-card .label { font-size: 13px; font-weight: 600; color: var(--dark); }
+  .add-btn-card .sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  .add-btn-card.contacts-btn { border-color: var(--gold); background: linear-gradient(135deg, #FBF7F0, #FFF8E8); }
+
+  /* ===== FILTERS ===== */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--cream-dark);
+    background: var(--white);
+    color: var(--text-light);
+    transition: all 0.2s;
+  }
+  .filter-chip.active { background: var(--dark); color: var(--gold-light); border-color: var(--dark); }
+
+  /* ===== SEARCH ===== */
+  .search-box {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--gold); }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    font-size: 16px;
+  }
+
+  /* ===== GUEST CARDS ===== */
+  .guests-list { display: flex; flex-direction: column; gap: 10px; }
+  .guest-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .guest-card:active { transform: scale(0.99); }
+  .guest-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: white;
+  }
+  .guest-info { flex: 1; min-width: 0; }
+  .guest-name { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .guest-meta {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .guest-meta .dot { color: var(--cream-dark); }
+  .rsvp-badge {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 4px;
+    display: inline-block;
+  }
+  .rsvp-pending { background: #FFF8E1; color: #F57F17; }
+  .rsvp-confirmed { background: var(--green-light); color: var(--green); }
+  .rsvp-declined { background: var(--red-light); color: var(--red); }
+  .guest-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .guest-count .label { font-size: 10px; color: var(--text-light); font-weight: 400; }
+
+  /* Side colors */
+  .side-yosef { background: #4A6E9E; }
+  .side-agam { background: #9E4A8E; }
+  .side-parents-yosef { background: #4A9E6E; }
+  .side-parents-agam { background: #9E7A4A; }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-light);
+  }
+  .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
+  .empty-state h3 { font-size: 16px; color: var(--dark); margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; line-height: 1.5; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,22,0.6);
+    z-index: 200;
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.center { align-items: center; padding: 16px; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 20px 16px 40px;
+    animation: slideUp 0.3s ease;
+  }
+  .modal-overlay.center .modal {
+    border-radius: var(--radius);
+    max-width: 480px;
+    max-height: 85vh;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--cream-dark);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ===== FORM ===== */
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238B7355' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    padding-left: 36px;
+  }
+  .segmented {
+    display: flex;
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+  }
+  .segmented-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-light);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .segmented-btn.active { background: var(--white); color: var(--dark); font-weight: 700; box-shadow: var(--shadow); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+  /* ===== SEATING VIEW ===== */
+  .seating-controls {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-dark);
+  }
+  .seating-hall {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-dark);
+    min-height: 400px;
+    position: relative;
+  }
+  .hall-label {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .table-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 12px;
+    border: 2px solid var(--cream-dark);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .table-card:active { transform: scale(0.97); }
+  .table-card.has-guests { border-color: var(--gold); background: linear-gradient(135deg, #FBF7F0, #FFF8E8); }
+  .table-card.full { border-color: var(--green); background: var(--green-light); }
+  .table-number {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    font-family: 'Playfair Display', serif;
+  }
+  .table-name {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+    min-height: 14px;
+  }
+  .table-seats {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .table-seats .filled { color: var(--gold-dark); }
+  .table-seats .total { color: var(--text-light); }
+  .table-guests-preview {
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--text-light);
+    text-align: right;
+    line-height: 1.4;
+  }
+  .unassigned-panel {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-top: 16px;
+    border: 1px dashed var(--gold);
+  }
+  .unassigned-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark-mid);
+    margin-bottom: 10px;
+  }
+  .unassigned-list { display: flex; flex-direction: column; gap: 8px; }
+  .unassigned-item {
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    font-size: 13px;
+  }
+
+  /* ===== EXPORT VIEW ===== */
+  .export-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--cream-dark);
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .export-card .icon { font-size: 40px; margin-bottom: 10px; }
+  .export-card h3 { font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+  .export-card p { font-size: 13px; color: var(--text-light); margin-bottom: 14px; line-height: 1.5; }
+
+  /* ===== CONTACTS LIST ===== */
+  .contacts-list { display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+    background: var(--cream);
+  }
+  .contact-item.selected { background: var(--gold-light); border-color: var(--gold); }
+  .contact-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .contact-name { font-size: 14px; font-weight: 600; }
+  .contact-phone { font-size: 12px; color: var(--text-light); }
+  .contact-check { margin-right: auto; font-size: 18px; }
+
+  /* ===== GUEST DETAIL ===== */
+  .detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .detail-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+  .detail-name { font-size: 20px; font-weight: 700; color: var(--dark); }
+  .detail-sub { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    font-size: 14px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .key { color: var(--text-light); font-size: 13px; }
+  .detail-row .val { font-weight: 600; color: var(--dark); }
+  .rsvp-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .rsvp-btn {
+    padding: 10px;
+    border: 2px solid var(--cream-dark);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .rsvp-btn.active-confirmed { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .rsvp-btn.active-pending { background: #FFF8E1; border-color: #F57F17; color: #F57F17; }
+  .rsvp-btn.active-declined { background: var(--red-light); border-color: var(--red); color: var(--red); }
+
+  /* ===== TABLE MODAL ===== */
+  .table-settings { display: flex; flex-direction: column; gap: 12px; }
+  .table-setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--cream);
+    border-radius: var(--radius-sm);
+  }
+  .table-setting-row .info { font-size: 14px; font-weight: 600; }
+  .table-setting-row .sub { font-size: 12px; color: var(--text-light); }
+  .counter-btns { display: flex; align-items: center; gap: 10px; }
+  .counter-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .counter-val { font-size: 16px; font-weight: 700; min-width: 28px; text-align: center; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--dark);
+    color: var(--gold-light);
+    padding: 12px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+    box-shadow: var(--shadow-lg);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== LOADING ===== */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-light);
+    gap: 10px;
+    font-size: 14px;
+  }
+  .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--cream-dark);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-light);
+    font-size: 12px;
+    margin: 14px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--cream-dark);
+  }
+
+  .ornament { color: var(--gold); font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="header-top">
+    <div>
+      <div class="app-title">החתונה של יוסף ואגם 💍</div>
+      <div class="app-subtitle">יעאר • נובמבר 2026</div>
+    </div>
+    <div class="header-icon">🌿</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('guests')">👥 אורחים</button>
+    <button class="nav-tab" onclick="switchTab('seating')">🪑 הושבה</button>
+    <button class="nav-tab" onclick="switchTab('tables')">🍽️ שולחנות</button>
+    <button class="nav-tab" onclick="switchTab('export')">📊 ייצוא</button>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat-chip total">
+    <span class="num" id="statTotal">0</span>
+    <span>מוזמנים</span>
+  </div>
+  <div class="stat-chip confirmed">
+    <span class="num" id="statConfirmed">0</span>
+    <span>אישרו ✓</span>
+  </div>
+  <div class="stat-chip pending">
+    <span class="num" id="statPending">0</span>
+    <span>ממתינים</span>
+  </div>
+  <div class="stat-chip declined">
+    <span class="num" id="statDeclined">0</span>
+    <span>ביטלו</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- TAB: GUESTS -->
+  <div id="tab-guests">
+    <div class="add-buttons">
+      <div class="add-btn-card contacts-btn" onclick="openContactsPicker()">
+        <div class="icon">📱</div>
+        <div class="label">מאנשי קשר</div>
+        <div class="sub">ייבוא מהיר</div>
+      </div>
+      <div class="add-btn-card" onclick="openAddGuest()">
+        <div class="icon">✍️</div>
+        <div class="label">הוספה ידנית</div>
+        <div class="sub">הכנס פרטים</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="חפש אורח..." oninput="renderGuests()">
+    </div>
+
+    <div class="filters" id="filtersRow">
+      <div class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">הכל</div>
+      <div class="filter-chip" data-filter="side:yosef" onclick="setFilter('side:yosef', this)">משפחת טרייסמן</div>
+      <div class="filter-chip" data-filter="side:agam" onclick="setFilter('side:agam', this)">משפחת צור</div>
+      <div class="filter-chip" data-filter="side:parents_yosef" onclick="setFilter('side:parents_yosef', this)">הורי יוסף</div>
+      <div class="filter-chip" data-filter="side:parents_agam" onclick="setFilter('side:parents_agam', this)">הורי אגם</div>
+      <div class="filter-chip" data-filter="rsvp:confirmed" onclick="setFilter('rsvp:confirmed', this)">✅ אישרו</div>
+      <div class="filter-chip" data-filter="rsvp:pending" onclick="setFilter('rsvp:pending', this)">⏳ ממתינים</div>
+      <div class="filter-chip" data-filter="rsvp:declined" onclick="setFilter('rsvp:declined', this)">❌ ביטלו</div>
+    </div>
+
+    <div id="guestsList" class="guests-list">
+      <div class="loading"><div class="spinner"></div> טוען אורחים...</div>
+    </div>
+  </div>
+
+  <!-- TAB: SEATING -->
+  <div id="tab-seating" style="display:none">
+    <div class="seating-controls">
+      <div class="section-header">
+        <span class="section-title">🪑 תצוגת הושבה</span>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('tables')">⚙️ ערוך שולחנות</button>
+      </div>
+      <div style="font-size:13px; color:var(--text-light)">לחץ על שולחן להשבת אורחים</div>
+    </div>
+    <div class="seating-hall">
+      <div class="hall-label">🌿 אולם יעאר 🌿</div>
+      <div class="tables-grid" id="tablesGrid"></div>
+    </div>
+    <div class="unassigned-panel">
+      <div class="unassigned-title">ללא שולחן (<span id="unassignedCount">0</span> אורחים)</div>
+      <div class="unassigned-list" id="unassignedList"></div>
+    </div>
+  </div>
+
+  <!-- TAB: TABLES SETTINGS -->
+  <div id="tab-tables" style="display:none">
+    <div class="section-header">
+      <span class="section-title">🍽️ ניהול שולחנות</span>
+      <button class="btn btn-gold btn-sm" onclick="openAddTable()">+ הוסף שולחן</button>
+    </div>
+    <div id="tablesSettingsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+
+  <!-- TAB: EXPORT -->
+  <div id="tab-export" style="display:none">
+    <div class="export-card">
+      <div class="icon">📊</div>
+      <h3>ייצוא לאקסל</h3>
+      <p>ייצא את כל רשימת האורחים לקובץ Excel עם כל הפרטים — שם, טלפון, צד, RSVP, שולחן ועוד.</p>
+      <button class="btn btn-gold btn-full" onclick="exportToExcel()">⬇️ הורד Excel</button>
+    </div>
+    <div class="export-card">
+      <div class="icon">📋</div>
+      <h3>ייצוא לפי שולחנות</h3>
+      <p>רשימה מסודרת לפי שולחנות — שימושי לסדרני החתונה ביום האירוע.</p>
+      <button class="btn btn-outline btn-full" onclick="exportByTable()">⬇️ הורד לפי שולחנות</button>
+    </div>
+    <div class="export-card" style="background: var(--cream);">
+      <div style="font-size:13px; color:var(--text-light); line-height:1.6;">
+        <strong style="color:var(--dark); display:block; margin-bottom:6px;">📈 סיכום</strong>
+        <div id="exportSummary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ====== MODALS ====== -->
+
+<!-- ADD GUEST MODAL -->
+<div class="modal-overlay" id="modalAddGuest" style="display:none" onclick="closeModalIfBg(event,'modalAddGuest')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">✨ הוספת אורח</div>
+
+    <div class="form-group">
+      <label class="form-label">שם מלא *</label>
+      <input type="text" class="form-input" id="guestName" placeholder="ישראל ישראלי">
+    </div>
+    <div class="form-group">
+      <label class="form-label">טלפון</label>
+      <input type="tel" class="form-input" id="guestPhone" placeholder="050-0000000">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">מספר מגיעים</label>
+        <input type="number" class="form-input" id="guestCount" value="1" min="1" max="20">
+      </div>
+      <div class="form-group">
+        <label class="form-label">קבוצה</label>
+        <select class="form-input form-select" id="guestGroup">
+          <option value="family">משפחה</option>
+          <option value="friends">חברים</option>
+          <option value="work">עבודה</option>
+          <option value="other">אחר</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">צד</label>
+      <div class="segmented">
+        <button class="segmented-btn active" data-side="yosef" onclick="setSide(this)">משפ' טרייסמן</button>
+        <button class="segmented-btn" data-side="agam" onclick="setSide(this)">משפ' צור</button>
+        <button class="segmented-btn" data-side="parents_yosef" onclick="setSide(this)">הורי יוסף</button>
+        <button class="segmented-btn" data-side="parents_agam" onclick="setSide(this)">הורי אגם</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">הערות</label>
+      <input type="text" class="form-input" id="guestNotes" placeholder="אלרגיות, בקשות מיוחדות...">
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalAddGuest')">ביטול</button>
+      <button class="btn btn-gold" style="flex:2" onclick="saveGuest()">💾 שמור אורח</button>
+    </div>
+  </div>
+</div>
+
+<!-- GUEST DETAIL MODAL -->
+<div class="modal-overlay" id="modalGuestDetail" style="display:none" onclick="closeModalIfBg(event,'modalGuestDetail')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="guestDetailContent"></div>
+  </div>
+</div>
+
+<!-- CONTACTS PICKER MODAL -->
+<div class="modal-overlay" id="modalContacts" style="display:none" onclick="closeModalIfBg(event,'modalContacts')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📱 בחר מאנשי קשר</div>
+    <div style="margin-bottom:12px; font-size:13px; color:var(--text-light)">לחץ על אנשי קשר לבחירה, ואז הוסף אותם ביחד</div>
+    <div class="search-box" style="margin-bottom:12px;">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="contactSearch" placeholder="חפש איש קשר..." oninput="filterContacts()">
+    </div>
+    <div class="contacts-list" id="contactsList"></div>
+    <div class="form-group" style="margin-top:14px;">
+      <label class="form-label">צד לכל הנבחרים</label>
+      <div class="segmented">
+        <button class="segmented-btn active" data-side="yosef" onclick="setContactSide(this)">טרייסמן</button>
+        <button class="segmented-btn" data-side="agam" onclick="setContactSide(this)">צור</button>
+        <button class="segmented-btn" data-side="parents_yosef" onclick="setContactSide(this)">הורי יוסף</button>
+        <button class="segmented-btn" data-side="parents_agam" onclick="setContactSide(this)">הורי אגם</button>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalContacts')">ביטול</button>
+      <button class="btn btn-gold" style="flex:2" id="addContactsBtn" onclick="addSelectedContacts()">➕ הוסף נבחרים (<span id="selectedCount">0</span>)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD TABLE MODAL -->
+<div class="modal-overlay" id="modalAddTable" style="display:none" onclick="closeModalIfBg(event,'modalAddTable')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="addTableTitle">🍽️ הוספת שולחן</div>
+    <div class="form-group">
+      <label class="form-label">שם השולחן (אופציונלי)</label>
+      <input type="text" class="form-input" id="tableName" placeholder="למשל: שולחן כבוד, משפחה קרובה...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">מספר מקומות</label>
+      <div style="display:flex; align-items:center; gap:16px; margin-top:6px;">
+        <button class="counter-btn" onclick="changeTableCapacity(-1)">−</button>
+        <span class="counter-val" id="tableCapacityVal">10</span>
+        <button class="counter-btn" onclick="changeTableCapacity(1)">+</button>
+        <span style="font-size:13px; color:var(--text-light)">מקומות</span>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('modalAddTable')">ביטול</button>
+      <button class="btn btn-gold" style="flex:2" onclick="saveTable()">💾 שמור שולחן</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN TABLE MODAL -->
+<div class="modal-overlay" id="modalAssignTable" style="display:none" onclick="closeModalIfBg(event,'modalAssignTable')">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="assignTableTitle">🪑 הושבה לשולחן</div>
+    <div style="font-size:13px; color:var(--text-light); margin-bottom:14px;" id="assignTableInfo"></div>
+    <div id="assignTableGuestsList" style="display:flex; flex-direction:column; gap:8px; max-height:50vh; overflow-y:auto;"></div>
+    <div class="form-actions" style="margin-top:14px;">
+      <button class="btn btn-outline btn-full" onclick="closeModal('modalAssignTable')">סגור</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDK -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAcK6GTiOPrx74EG4liLpQr9PpLWlFg3lI",
+  authDomain: "wedding-9eb3e.firebaseapp.com",
+  projectId: "wedding-9eb3e",
+  storageBucket: "wedding-9eb3e.firebasestorage.app",
+  messagingSenderId: "215929481296",
+  appId: "1:215929481296:web:d3c52f688fa7771b3c8955"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Expose to global
+window._db = db;
+window._col = (name) => collection(db, name);
+window._addDoc = addDoc;
+window._getDocs = getDocs;
+window._doc = (col, id) => doc(db, col, id);
+window._updateDoc = updateDoc;
+window._deleteDoc = deleteDoc;
+window._onSnapshot = onSnapshot;
+window._query = query;
+window._orderBy = orderBy;
+
+// Listen to guests
+const guestsQ = query(collection(db, 'guests'), orderBy('createdAt', 'desc'));
+window._onSnapshot(guestsQ, (snap) => {
+  window._guests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderGuests();
+  updateStats();
+  renderSeating();
+  updateExportSummary();
+});
+
+// Listen to tables
+const tablesQ = query(collection(db, 'tables'), orderBy('number', 'asc'));
+window._onSnapshot(tablesQ, (snap) => {
+  window._tables = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderSeating();
+  renderTablesSettings();
+});
+
+console.log('Firebase connected ✅');
+</script>
+
+<script>
+// ===== GLOBAL STATE =====
+window._guests = [];
+window._tables = [];
+let currentFilter = 'all';
+let selectedSide = 'yosef';
+let selectedContactSide = 'yosef';
+let selectedContacts = new Set();
+let allContacts = [];
+let currentEditingTableId = null;
+let tableCapacity = 10;
+let editingGuestId = null;
+let currentAssignTableId = null;
+
+const SIDES = {
+  yosef: { label: 'משפחת טרייסמן', color: '#4A6E9E' },
+  agam: { label: 'משפחת צור', color: '#9E4A8E' },
+  parents_yosef: { label: 'הורי יוסף', color: '#4A9E6E' },
+  parents_agam: { label: 'הורי אגם', color: '#9E7A4A' }
+};
+
+const GROUPS = {
+  family: 'משפחה',
+  friends: 'חברים',
+  work: 'עבודה',
+  other: 'אחר'
+};
+
+const RSVP = {
+  pending: { label: 'ממתין', class: 'rsvp-pending', emoji: '⏳' },
+  confirmed: { label: 'אישר', class: 'rsvp-confirmed', emoji: '✅' },
+  declined: { label: 'ביטל', class: 'rsvp-declined', emoji: '❌' }
+};
+
+// ===== TABS =====
+function switchTab(tab) {
+  ['guests','seating','tables','export'].forEach(t => {
+    document.getElementById('tab-'+t).style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach((btn, i) => {
+    btn.classList.toggle('active', ['guests','seating','tables','export'][i] === tab);
+  });
+  if (tab === 'seating') renderSeating();
+  if (tab === 'tables') renderTablesSettings();
+  if (tab === 'export') updateExportSummary();
+}
+
+// ===== FILTER =====
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderGuests();
+}
+
+// ===== RENDER GUESTS =====
+function renderGuests() {
+  const list = document.getElementById('guestsList');
+  const search = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+  let guests = window._guests || [];
+
+  if (currentFilter.startsWith('side:')) {
+    const side = currentFilter.split(':')[1];
+    guests = guests.filter(g => g.side === side);
+  } else if (currentFilter.startsWith('rsvp:')) {
+    const rsvp = currentFilter.split(':')[1];
+    guests = guests.filter(g => g.rsvp === rsvp);
+  }
+
+  if (search) {
+    guests = guests.filter(g =>
+      g.name?.toLowerCase().includes(search) ||
+      g.phone?.includes(search)
+    );
+  }
+
+  if (!guests.length) {
+    list.innerHTML = `<div class="empty-state">
+      <div class="emoji">💌</div>
+      <h3>${search ? 'לא נמצא אורח' : 'עדיין אין אורחים'}</h3>
+      <p>${search ? 'נסה חיפוש אחר' : 'הוסף אורחים מאנשי הקשר או ידנית'}</p>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = guests.map(g => {
+    const side = SIDES[g.side] || SIDES.yosef;
+    const rsvp = RSVP[g.rsvp || 'pending'];
+    const initials = (g.name || '?').split(' ').map(w => w[0]).slice(0,2).join('');
+    const table = window._tables?.find(t => t.id === g.tableId);
+    return `<div class="guest-card" onclick="openGuestDetail('${g.id}')">
+      <div class="guest-avatar side-${g.side || 'yosef'}" style="background:${side.color}">${initials}</div>
+      <div class="guest-info">
+        <div class="guest-name">${g.name}</div>
+        <div class="guest-meta">
+          <span>${side.label}</span>
+          ${g.group ? `<span class="dot">•</span><span>${GROUPS[g.group]||g.group}</span>` : ''}
+          ${table ? `<span class="dot">•</span><span>🪑 שולחן ${table.number}</span>` : ''}
+        </div>
+        <div class="rsvp-badge ${rsvp.class}">${rsvp.emoji} ${rsvp.label}</div>
+      </div>
+      <div class="guest-count">
+        <div>${g.count || 1}</div>
+        <div class="label">מגיעים</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== STATS =====
+function updateStats() {
+  const guests = window._guests || [];
+  const total = guests.reduce((s,g) => s + (parseInt(g.count)||1), 0);
+  const confirmed = guests.filter(g=>g.rsvp==='confirmed').reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  const pending = guests.filter(g=>!g.rsvp||g.rsvp==='pending').reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  const declined = guests.filter(g=>g.rsvp==='declined').reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statConfirmed').textContent = confirmed;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statDeclined').textContent = declined;
+}
+
+// ===== ADD GUEST =====
+function openAddGuest(prefillName='', prefillPhone='') {
+  editingGuestId = null;
+  document.getElementById('guestName').value = prefillName;
+  document.getElementById('guestPhone').value = prefillPhone;
+  document.getElementById('guestCount').value = 1;
+  document.getElementById('guestNotes').value = '';
+  document.getElementById('guestGroup').value = 'family';
+  setSideByValue('yosef');
+  document.getElementById('modalAddGuest').style.display = 'flex';
+}
+
+function openEditGuest(id) {
+  const g = window._guests.find(x => x.id === id);
+  if (!g) return;
+  editingGuestId = id;
+  document.getElementById('guestName').value = g.name || '';
+  document.getElementById('guestPhone').value = g.phone || '';
+  document.getElementById('guestCount').value = g.count || 1;
+  document.getElementById('guestNotes').value = g.notes || '';
+  document.getElementById('guestGroup').value = g.group || 'family';
+  setSideByValue(g.side || 'yosef');
+  document.getElementById('modalAddGuest').style.display = 'flex';
+  closeModal('modalGuestDetail');
+}
+
+function setSideByValue(side) {
+  selectedSide = side;
+  document.querySelectorAll('#modalAddGuest .segmented-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.side === side);
+  });
+}
+
+function setSide(btn) {
+  selectedSide = btn.dataset.side;
+  btn.closest('.segmented').querySelectorAll('.segmented-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function saveGuest() {
+  const name = document.getElementById('guestName').value.trim();
+  if (!name) { showToast('❗ הכנס שם אורח'); return; }
+  const data = {
+    name,
+    phone: document.getElementById('guestPhone').value.trim(),
+    count: parseInt(document.getElementById('guestCount').value) || 1,
+    group: document.getElementById('guestGroup').value,
+    side: selectedSide,
+    notes: document.getElementById('guestNotes').value.trim(),
+    rsvp: 'pending',
+    createdAt: Date.now()
+  };
+  try {
+    if (editingGuestId) {
+      delete data.createdAt;
+      await window._updateDoc(window._doc('guests', editingGuestId), data);
+      showToast('✅ אורח עודכן');
+    } else {
+      await window._addDoc(window._col('guests'), data);
+      showToast('✅ אורח נוסף');
+    }
+    closeModal('modalAddGuest');
+  } catch(e) {
+    console.error(e);
+    showToast('❌ שגיאה בשמירה');
+  }
+}
+
+// ===== GUEST DETAIL =====
+function openGuestDetail(id) {
+  const g = window._guests.find(x => x.id === id);
+  if (!g) return;
+  const side = SIDES[g.side] || SIDES.yosef;
+  const rsvp = RSVP[g.rsvp || 'pending'];
+  const table = window._tables?.find(t => t.id === g.tableId);
+  const initials = (g.name||'?').split(' ').map(w=>w[0]).slice(0,2).join('');
+
+  document.getElementById('guestDetailContent').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-avatar" style="background:${side.color}">${initials}</div>
+      <div>
+        <div class="detail-name">${g.name}</div>
+        <div class="detail-sub">${side.label}</div>
+      </div>
+    </div>
+    <div class="detail-row"><span class="key">טלפון</span><span class="val">${g.phone||'—'}</span></div>
+    <div class="detail-row"><span class="key">מספר מגיעים</span><span class="val">${g.count||1}</span></div>
+    <div class="detail-row"><span class="key">קבוצה</span><span class="val">${GROUPS[g.group]||'—'}</span></div>
+    <div class="detail-row"><span class="key">שולחן</span><span class="val">${table ? `שולחן ${table.number}${table.name?' — '+table.name:''}` : '—'}</span></div>
+    <div class="detail-row"><span class="key">הערות</span><span class="val">${g.notes||'—'}</span></div>
+    <div style="margin-top:16px; font-size:13px; font-weight:600; color:var(--text-light)">סטטוס הגעה</div>
+    <div class="rsvp-actions">
+      <button class="rsvp-btn ${g.rsvp==='confirmed'?'active-confirmed':''}" onclick="setRsvp('${id}','confirmed')">✅<br>אישר</button>
+      <button class="rsvp-btn ${(!g.rsvp||g.rsvp==='pending')?'active-pending':''}" onclick="setRsvp('${id}','pending')">⏳<br>ממתין</button>
+      <button class="rsvp-btn ${g.rsvp==='declined'?'active-declined':''}" onclick="setRsvp('${id}','declined')">❌<br>ביטל</button>
+    </div>
+    <div class="form-actions" style="margin-top:16px;">
+      <button class="btn btn-outline" style="flex:1" onclick="openEditGuest('${id}')">✏️ ערוך</button>
+      <button class="btn btn-red" style="flex:1" onclick="deleteGuest('${id}')">🗑️ מחק</button>
+    </div>
+  `;
+  document.getElementById('modalGuestDetail').style.display = 'flex';
+}
+
+async function setRsvp(id, status) {
+  try {
+    await window._updateDoc(window._doc('guests', id), { rsvp: status });
+    showToast(status==='confirmed'?'✅ אישר הגעה':status==='declined'?'❌ ביטל הגעה':'⏳ עודכן לממתין');
+    closeModal('modalGuestDetail');
+  } catch(e) { showToast('❌ שגיאה'); }
+}
+
+async function deleteGuest(id) {
+  if (!confirm('למחוק אורח זה?')) return;
+  try {
+    await window._deleteDoc(window._doc('guests', id));
+    showToast('🗑️ אורח נמחק');
+    closeModal('modalGuestDetail');
+  } catch(e) { showToast('❌ שגיאה'); }
+}
+
+// ===== CONTACTS PICKER =====
+async function openContactsPicker() {
+  if (!('contacts' in navigator && 'ContactsManager' in window)) {
+    showToast('💡 פתח ב-Safari ב-iPhone לייבוא אנשי קשר');
+    openAddGuest();
+    return;
+  }
+  try {
+    const contacts = await navigator.contacts.select(['name','tel'], { multiple: true });
+    if (!contacts.length) return;
+    allContacts = contacts.map(c => ({
+      name: c.name?.[0] || '',
+      phone: c.tel?.[0] || ''
+    })).filter(c => c.name);
+    selectedContacts.clear();
+    document.getElementById('contactSearch').value = '';
+    renderContactsList();
+    document.getElementById('selectedCount').textContent = 0;
+    document.getElementById('modalContacts').style.display = 'flex';
+  } catch(e) {
+    showToast('❌ לא ניתן לגשת לאנשי קשר');
+  }
+}
+
+function renderContactsList() {
+  const search = document.getElementById('contactSearch').value.toLowerCase();
+  const filtered = allContacts.filter(c =>
+    c.name.toLowerCase().includes(search) || c.phone.includes(search)
+  );
+  document.getElementById('contactsList').innerHTML = filtered.map((c,i) => {
+    const key = c.name+'|'+c.phone;
+    const sel = selectedContacts.has(key);
+    const initials = c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+    return `<div class="contact-item ${sel?'selected':''}" onclick="toggleContact('${key.replace(/'/g,"\\'")}', this)">
+      <div class="contact-avatar">${initials}</div>
+      <div>
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-phone">${c.phone}</div>
+      </div>
+      <div class="contact-check">${sel ? '✅' : ''}</div>
+    </div>`;
+  }).join('') || '<div style="text-align:center;padding:20px;color:var(--text-light)">לא נמצאו אנשי קשר</div>';
+}
+
+function filterContacts() { renderContactsList(); }
+
+function toggleContact(key, el) {
+  if (selectedContacts.has(key)) {
+    selectedContacts.delete(key);
+    el.classList.remove('selected');
+    el.querySelector('.contact-check').textContent = '';
+  } else {
+    selectedContacts.add(key);
+    el.classList.add('selected');
+    el.querySelector('.contact-check').textContent = '✅';
+  }
+  document.getElementById('selectedCount').textContent = selectedContacts.size;
+}
+
+function setContactSide(btn) {
+  selectedContactSide = btn.dataset.side;
+  btn.closest('.segmented').querySelectorAll('.segmented-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+async function addSelectedContacts() {
+  if (!selectedContacts.size) { showToast('בחר לפחות איש קשר אחד'); return; }
+  const entries = [...selectedContacts].map(key => {
+    const [name, phone] = key.split('|');
+    return { name, phone };
+  });
+  try {
+    for (const e of entries) {
+      await window._addDoc(window._col('guests'), {
+        name: e.name, phone: e.phone, count: 1,
+        side: selectedContactSide, group: 'friends',
+        rsvp: 'pending', notes: '', createdAt: Date.now()
+      });
+    }
+    showToast(`✅ נוספו ${entries.length} אורחים`);
+    closeModal('modalContacts');
+  } catch(err) { showToast('❌ שגיאה בהוספה'); }
+}
+
+// ===== TABLES =====
+function openAddTable(editId=null) {
+  currentEditingTableId = editId;
+  tableCapacity = 10;
+  document.getElementById('tableName').value = '';
+  document.getElementById('tableCapacityVal').textContent = 10;
+  if (editId) {
+    const t = window._tables.find(x => x.id === editId);
+    if (t) {
+      document.getElementById('tableName').value = t.name || '';
+      tableCapacity = t.capacity || 10;
+      document.getElementById('tableCapacityVal').textContent = tableCapacity;
+      document.getElementById('addTableTitle').textContent = `✏️ עריכת שולחן ${t.number}`;
+    }
+  } else {
+    document.getElementById('addTableTitle').textContent = '🍽️ הוספת שולחן';
+  }
+  document.getElementById('modalAddTable').style.display = 'flex';
+}
+
+function changeTableCapacity(delta) {
+  tableCapacity = Math.max(1, Math.min(30, tableCapacity + delta));
+  document.getElementById('tableCapacityVal').textContent = tableCapacity;
+}
+
+async function saveTable() {
+  const name = document.getElementById('tableName').value.trim();
+  const data = { name, capacity: tableCapacity };
+  try {
+    if (currentEditingTableId) {
+      await window._updateDoc(window._doc('tables', currentEditingTableId), data);
+      showToast('✅ שולחן עודכן');
+    } else {
+      const nextNum = (window._tables?.length || 0) + 1;
+      await window._addDoc(window._col('tables'), { ...data, number: nextNum });
+      showToast('✅ שולחן נוסף');
+    }
+    closeModal('modalAddTable');
+  } catch(e) { showToast('❌ שגיאה'); }
+}
+
+async function deleteTable(id) {
+  const t = window._tables.find(x => x.id === id);
+  if (!confirm(`למחוק שולחן ${t?.number}?`)) return;
+  // unassign guests
+  const assigned = window._guests.filter(g => g.tableId === id);
+  for (const g of assigned) {
+    await window._updateDoc(window._doc('guests', g.id), { tableId: null });
+  }
+  await window._deleteDoc(window._doc('tables', id));
+  showToast('🗑️ שולחן נמחק');
+}
+
+function renderTablesSettings() {
+  const tables = window._tables || [];
+  const el = document.getElementById('tablesSettingsList');
+  if (!tables.length) {
+    el.innerHTML = `<div class="empty-state"><div class="emoji">🍽️</div><h3>אין שולחנות עדיין</h3><p>הוסף שולחנות לאולם</p></div>`;
+    return;
+  }
+  el.innerHTML = tables.map(t => {
+    const assigned = (window._guests||[]).filter(g => g.tableId === t.id);
+    const seated = assigned.reduce((s,g)=>s+(parseInt(g.count)||1),0);
+    return `<div style="background:var(--white);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);border:1px solid var(--cream-dark);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div>
+          <span style="font-size:16px;font-weight:700;color:var(--dark)">שולחן ${t.number}</span>
+          ${t.name ? `<span style="font-size:13px;color:var(--text-light);margin-right:8px;">${t.name}</span>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="openAddTable('${t.id}')">✏️</button>
+          <button class="btn btn-sm" style="background:var(--red-light);color:var(--red)" onclick="deleteTable('${t.id}')">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text-light)">
+        <span style="color:var(--gold-dark);font-weight:600;">${seated}</span>/${t.capacity} מקומות תפוסים
+        ${assigned.length ? `• ${assigned.map(g=>g.name).join(', ')}` : '• אין אורחים'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== SEATING =====
+function renderSeating() {
+  const tables = window._tables || [];
+  const guests = window._guests || [];
+  const grid = document.getElementById('tablesGrid');
+  const unassignedList = document.getElementById('unassignedList');
+  const unassignedCount = document.getElementById('unassignedCount');
+  if (!grid) return;
+
+  if (!tables.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="emoji">🍽️</div><h3>אין שולחנות</h3><p>עבור ל"שולחנות" כדי להוסיף</p></div>`;
+  } else {
+    grid.innerHTML = tables.map(t => {
+      const assigned = guests.filter(g => g.tableId === t.id);
+      const seated = assigned.reduce((s,g)=>s+(parseInt(g.count)||1),0);
+      const full = seated >= t.capacity;
+      const hasGuests = seated > 0;
+      return `<div class="table-card ${full?'full':hasGuests?'has-guests':''}" onclick="openAssignTable('${t.id}')">
+        <div class="table-number">${t.number}</div>
+        <div class="table-name">${t.name||''}</div>
+        <div class="table-seats">
+          <span class="filled">${seated}</span>
+          <span class="total">/${t.capacity}</span>
+        </div>
+        ${hasGuests ? `<div class="table-guests-preview">${assigned.slice(0,3).map(g=>g.name.split(' ')[0]).join(', ')}${assigned.length>3?'...':''}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  const unassigned = guests.filter(g => !g.tableId);
+  const unassignedPeople = unassigned.reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  if (unassignedCount) unassignedCount.textContent = unassignedPeople;
+  if (unassignedList) {
+    unassignedList.innerHTML = unassigned.length ? unassigned.map(g => {
+      const side = SIDES[g.side]||SIDES.yosef;
+      return `<div class="unassigned-item">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:32px;height:32px;border-radius:50%;background:${side.color};color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">
+            ${g.name.split(' ').map(w=>w[0]).slice(0,2).join('')}
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:600;">${g.name}</div>
+            <div style="font-size:11px;color:var(--text-light);">${side.label} • ${g.count||1} מגיעים</div>
+          </div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openAssignTableForGuest('${g.id}')">שבץ</button>
+      </div>`;
+    }).join('') : '<div style="text-align:center;padding:12px;color:var(--text-light);font-size:13px;">🎉 כל האורחים שובצו!</div>';
+  }
+}
+
+function openAssignTable(tableId) {
+  currentAssignTableId = tableId;
+  const t = window._tables.find(x => x.id === tableId);
+  if (!t) return;
+  const assigned = (window._guests||[]).filter(g => g.tableId === tableId);
+  const seated = assigned.reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  document.getElementById('assignTableTitle').textContent = `🪑 שולחן ${t.number}${t.name?' — '+t.name:''}`;
+  document.getElementById('assignTableInfo').textContent = `${seated}/${t.capacity} מקומות תפוסים`;
+
+  const unassigned = (window._guests||[]).filter(g => !g.tableId);
+  const list = document.getElementById('assignTableGuestsList');
+  list.innerHTML = `
+    <div style="font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px;">אורחים בשולחן זה:</div>
+    ${assigned.length ? assigned.map(g => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--green-light);border-radius:var(--radius-sm);font-size:13px;">
+        <span style="font-weight:600;">${g.name} (${g.count||1})</span>
+        <button class="btn btn-sm" style="background:var(--red-light);color:var(--red)" onclick="unassignGuest('${g.id}')">הסר</button>
+      </div>
+    `).join('') : '<div style="color:var(--text-light);font-size:13px;padding:8px 0;">אין אורחים עדיין</div>'}
+    ${unassigned.length ? `<div style="font-size:13px;font-weight:700;color:var(--dark);margin:12px 0 8px;">הוסף לשולחן:</div>
+    ${unassigned.map(g => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--cream);border-radius:var(--radius-sm);font-size:13px;">
+        <span>${g.name} (${g.count||1})</span>
+        <button class="btn btn-gold btn-sm" onclick="assignGuestToTable('${g.id}','${tableId}')">+ הוסף</button>
+      </div>
+    `).join('')}` : ''}
+  `;
+  document.getElementById('modalAssignTable').style.display = 'flex';
+}
+
+function openAssignTableForGuest(guestId) {
+  const tables = window._tables || [];
+  if (!tables.length) { showToast('הוסף שולחנות קודם'); return; }
+  // show table picker for this guest
+  const g = window._guests.find(x => x.id === guestId);
+  const list = document.getElementById('assignTableGuestsList');
+  document.getElementById('assignTableTitle').textContent = `🪑 שבץ: ${g.name}`;
+  document.getElementById('assignTableInfo').textContent = 'בחר שולחן:';
+  list.innerHTML = tables.map(t => {
+    const seated = (window._guests||[]).filter(x=>x.tableId===t.id).reduce((s,x)=>s+(parseInt(x.count)||1),0);
+    const avail = t.capacity - seated;
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--cream);border-radius:var(--radius-sm);margin-bottom:6px;">
+      <div>
+        <span style="font-weight:700;">שולחן ${t.number}</span>
+        ${t.name?`<span style="font-size:12px;color:var(--text-light);"> — ${t.name}</span>`:''}
+        <div style="font-size:12px;color:${avail>0?'var(--green)':'var(--red)'};">${avail} מקומות פנויים</div>
+      </div>
+      ${avail>0?`<button class="btn btn-gold btn-sm" onclick="assignGuestToTable('${guestId}','${t.id}')">שבץ</button>`:'<span style="font-size:12px;color:var(--red);">מלא</span>'}
+    </div>`;
+  }).join('');
+  document.getElementById('modalAssignTable').style.display = 'flex';
+}
+
+async function assignGuestToTable(guestId, tableId) {
+  await window._updateDoc(window._doc('guests', guestId), { tableId });
+  showToast('✅ אורח שובץ לשולחן');
+  closeModal('modalAssignTable');
+}
+
+async function unassignGuest(guestId) {
+  await window._updateDoc(window._doc('guests', guestId), { tableId: null });
+  showToast('↩️ אורח הוסר מהשולחן');
+  closeModal('modalAssignTable');
+}
+
+// ===== EXPORT =====
+function updateExportSummary() {
+  const guests = window._guests || [];
+  const total = guests.reduce((s,g)=>s+(parseInt(g.count)||1),0);
+  const byRsvp = {
+    confirmed: guests.filter(g=>g.rsvp==='confirmed').reduce((s,g)=>s+(parseInt(g.count)||1),0),
+    pending: guests.filter(g=>!g.rsvp||g.rsvp==='pending').reduce((s,g)=>s+(parseInt(g.count)||1),0),
+    declined: guests.filter(g=>g.rsvp==='declined').reduce((s,g)=>s+(parseInt(g.count)||1),0),
+  };
+  const bySide = {};
+  Object.keys(SIDES).forEach(s => {
+    bySide[s] = guests.filter(g=>g.side===s).reduce((sum,g)=>sum+(parseInt(g.count)||1),0);
+  });
+  const el = document.getElementById('exportSummary');
+  if (el) el.innerHTML = `
+    סה"כ מוזמנים: <strong>${total}</strong><br>
+    אישרו: <strong>${byRsvp.confirmed}</strong> | ממתינים: <strong>${byRsvp.pending}</strong> | ביטלו: <strong>${byRsvp.declined}</strong><br><br>
+    ${Object.entries(SIDES).map(([k,v])=>`${v.label}: <strong>${bySide[k]||0}</strong>`).join(' | ')}
+  `;
+}
+
+function exportToExcel() {
+  const guests = window._guests || [];
+  const tables = window._tables || [];
+  const rows = [['שם', 'טלפון', 'צד', 'קבוצה', 'מספר מגיעים', 'סטטוס', 'שולחן', 'הערות']];
+  guests.forEach(g => {
+    const table = tables.find(t => t.id === g.tableId);
+    rows.push([
+      g.name || '',
+      g.phone || '',
+      SIDES[g.side]?.label || '',
+      GROUPS[g.group] || '',
+      g.count || 1,
+      RSVP[g.rsvp || 'pending']?.label || '',
+      table ? `שולחן ${table.number}${table.name?' - '+table.name:''}` : '',
+      g.notes || ''
+    ]);
+  });
+  downloadCSV(rows, 'אורחי_החתונה.csv');
+}
+
+function exportByTable() {
+  const guests = window._guests || [];
+  const tables = window._tables || [];
+  const rows = [['שולחן', 'שם שולחן', 'אורח', 'טלפון', 'מספר מגיעים', 'צד']];
+  tables.forEach(t => {
+    const tGuests = guests.filter(g => g.tableId === t.id);
+    tGuests.forEach(g => {
+      rows.push([`שולחן ${t.number}`, t.name||'', g.name||'', g.phone||'', g.count||1, SIDES[g.side]?.label||'']);
+    });
+  });
+  const unassigned = guests.filter(g => !g.tableId);
+  unassigned.forEach(g => {
+    rows.push(['ללא שולחן', '', g.name||'', g.phone||'', g.count||1, SIDES[g.side]?.label||'']);
+  });
+  downloadCSV(rows, 'הושבה_חתונה.csv');
+}
+
+function downloadCSV(rows, filename) {
+  const BOM = '\uFEFF';
+  const csv = BOM + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+  showToast('⬇️ הקובץ הורד');
+}
+
+// ===== UTILS =====
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+function closeModalIfBg(e, id) {
+  if (e.target.id === id) closeModal(id);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

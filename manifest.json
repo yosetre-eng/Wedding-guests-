@@ -1,0 +1,16 @@
+{
+  "name": "החתונה של יוסף ואגם",
+  "short_name": "החתונה 💍",
+  "description": "ניהול רשימת אורחים לחתונה",
+  "start_url": "/wedding-guests/",
+  "scope": "/wedding-guests/",
+  "display": "standalone",
+  "background_color": "#FBF7F0",
+  "theme_color": "#2C2416",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
