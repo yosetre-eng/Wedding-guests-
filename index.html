@@ -708,7 +708,7 @@
   <div class="header-top">
     <div>
       <div class="app-title">החתונה של יוסף ואגם 💍</div>
-      <div class="app-subtitle">יעאר • נובמבר 2026</div>
+      <div class="app-subtitle">יער • נובמבר 2026</div>
     </div>
     <div class="header-icon">🌿</div>
   </div>
@@ -765,10 +765,10 @@
 
     <div class="filters" id="filtersRow">
       <div class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">הכל</div>
-      <div class="filter-chip" data-filter="side:yosef" onclick="setFilter('side:yosef', this)">משפחת טרייסמן</div>
-      <div class="filter-chip" data-filter="side:agam" onclick="setFilter('side:agam', this)">משפחת צור</div>
-      <div class="filter-chip" data-filter="side:parents_yosef" onclick="setFilter('side:parents_yosef', this)">הורי יוסף</div>
-      <div class="filter-chip" data-filter="side:parents_agam" onclick="setFilter('side:parents_agam', this)">הורי אגם</div>
+      <div class="filter-chip" data-filter="side:yosef" onclick="setFilter('side:yosef', this)">חברים של יוסף</div>
+      <div class="filter-chip" data-filter="side:agam" onclick="setFilter('side:agam', this)">חברים של אגם</div>
+      <div class="filter-chip" data-filter="side:parents_yosef" onclick="setFilter('side:parents_yosef', this)">משפחת טרייסמן</div>
+      <div class="filter-chip" data-filter="side:parents_agam" onclick="setFilter('side:parents_agam', this)">משפחת צור</div>
       <div class="filter-chip" data-filter="rsvp:confirmed" onclick="setFilter('rsvp:confirmed', this)">✅ אישרו</div>
       <div class="filter-chip" data-filter="rsvp:pending" onclick="setFilter('rsvp:pending', this)">⏳ ממתינים</div>
       <div class="filter-chip" data-filter="rsvp:declined" onclick="setFilter('rsvp:declined', this)">❌ ביטלו</div>
@@ -789,7 +789,7 @@
       <div style="font-size:13px; color:var(--text-light)">לחץ על שולחן להשבת אורחים</div>
     </div>
     <div class="seating-hall">
-      <div class="hall-label">🌿 אולם יעאר 🌿</div>
+      <div class="hall-label">🌿 אולם יער 🌿</div>
       <div class="tables-grid" id="tablesGrid"></div>
     </div>
     <div class="unassigned-panel">
@@ -867,10 +867,10 @@
     <div class="form-group">
       <label class="form-label">צד</label>
       <div class="segmented">
-        <button class="segmented-btn active" data-side="yosef" onclick="setSide(this)">משפ' טרייסמן</button>
-        <button class="segmented-btn" data-side="agam" onclick="setSide(this)">משפ' צור</button>
-        <button class="segmented-btn" data-side="parents_yosef" onclick="setSide(this)">הורי יוסף</button>
-        <button class="segmented-btn" data-side="parents_agam" onclick="setSide(this)">הורי אגם</button>
+        <button class="segmented-btn active" data-side="yosef" onclick="setSide(this)">חברים יוסף</button>
+        <button class="segmented-btn" data-side="agam" onclick="setSide(this)">חברים אגם</button>
+        <button class="segmented-btn" data-side="parents_yosef" onclick="setSide(this)">משפ' טרייסמן</button>
+        <button class="segmented-btn" data-side="parents_agam" onclick="setSide(this)">משפ' צור</button>
       </div>
     </div>
     <div class="form-group">
@@ -906,10 +906,10 @@
     <div class="form-group" style="margin-top:14px;">
       <label class="form-label">צד לכל הנבחרים</label>
       <div class="segmented">
-        <button class="segmented-btn active" data-side="yosef" onclick="setContactSide(this)">טרייסמן</button>
-        <button class="segmented-btn" data-side="agam" onclick="setContactSide(this)">צור</button>
-        <button class="segmented-btn" data-side="parents_yosef" onclick="setContactSide(this)">הורי יוסף</button>
-        <button class="segmented-btn" data-side="parents_agam" onclick="setContactSide(this)">הורי אגם</button>
+        <button class="segmented-btn active" data-side="yosef" onclick="setContactSide(this)">חברים יוסף</button>
+        <button class="segmented-btn" data-side="agam" onclick="setContactSide(this)">חברים אגם</button>
+        <button class="segmented-btn" data-side="parents_yosef" onclick="setContactSide(this)">משפ' טרייסמן</button>
+        <button class="segmented-btn" data-side="parents_agam" onclick="setContactSide(this)">משפ' צור</button>
       </div>
     </div>
     <div class="form-actions">
@@ -979,12 +979,13 @@ window._db = db;
 window._col = (name) => collection(db, name);
 window._addDoc = addDoc;
 window._getDocs = getDocs;
-window._doc = (col, id) => doc(db, col, id);
+window._doc = (colName, id) => doc(db, colName, id);
 window._updateDoc = updateDoc;
 window._deleteDoc = deleteDoc;
 window._onSnapshot = onSnapshot;
 window._query = query;
 window._orderBy = orderBy;
+window._firebaseReady = true;
 
 // Listen to guests
 const guestsQ = query(collection(db, 'guests'), orderBy('createdAt', 'desc'));
@@ -1022,10 +1023,10 @@ let editingGuestId = null;
 let currentAssignTableId = null;
 
 const SIDES = {
-  yosef: { label: 'משפחת טרייסמן', color: '#4A6E9E' },
-  agam: { label: 'משפחת צור', color: '#9E4A8E' },
-  parents_yosef: { label: 'הורי יוסף', color: '#4A9E6E' },
-  parents_agam: { label: 'הורי אגם', color: '#9E7A4A' }
+  yosef: { label: 'חברים של יוסף', color: '#4A6E9E' },
+  agam: { label: 'חברים של אגם', color: '#9E4A8E' },
+  parents_yosef: { label: 'חברים של משפחת טרייסמן', color: '#4A9E6E' },
+  parents_agam: { label: 'חברים של משפחת צור', color: '#9E7A4A' }
 };
 
 const GROUPS = {
@@ -1252,17 +1253,20 @@ async function deleteGuest(id) {
 
 // ===== CONTACTS PICKER =====
 async function openContactsPicker() {
-  if (!('contacts' in navigator && 'ContactsManager' in window)) {
-    showToast('💡 פתח ב-Safari ב-iPhone לייבוא אנשי קשר');
-    openAddGuest();
+  // Check if Contacts API is available (Safari iOS only)
+  if (!('contacts' in navigator) || !('ContactsManager' in window)) {
+    // Show manual add with a note
+    showToast('📱 ייבוא אנשי קשר זמין רק ב-Safari');
+    setTimeout(() => openAddGuest(), 600);
     return;
   }
   try {
+    showToast('⏳ פותח אנשי קשר...');
     const contacts = await navigator.contacts.select(['name','tel'], { multiple: true });
-    if (!contacts.length) return;
+    if (!contacts || !contacts.length) return;
     allContacts = contacts.map(c => ({
-      name: c.name?.[0] || '',
-      phone: c.tel?.[0] || ''
+      name: Array.isArray(c.name) ? c.name[0] : (c.name || ''),
+      phone: Array.isArray(c.tel) ? c.tel[0] : (c.tel || '')
     })).filter(c => c.name);
     selectedContacts.clear();
     document.getElementById('contactSearch').value = '';
@@ -1270,7 +1274,9 @@ async function openContactsPicker() {
     document.getElementById('selectedCount').textContent = 0;
     document.getElementById('modalContacts').style.display = 'flex';
   } catch(e) {
-    showToast('❌ לא ניתן לגשת לאנשי קשר');
+    console.error('Contacts error:', e);
+    showToast('❌ לא ניתן לגשת לאנשי קשר — נסה הוספה ידנית');
+    setTimeout(() => openAddGuest(), 800);
   }
 }
 
@@ -1360,6 +1366,7 @@ function changeTableCapacity(delta) {
 }
 
 async function saveTable() {
+  if (!window._firebaseReady) { showToast('⏳ Firebase עדיין נטען, נסה שוב'); return; }
   const name = document.getElementById('tableName').value.trim();
   const data = { name, capacity: tableCapacity };
   try {
@@ -1372,7 +1379,10 @@ async function saveTable() {
       showToast('✅ שולחן נוסף');
     }
     closeModal('modalAddTable');
-  } catch(e) { showToast('❌ שגיאה'); }
+  } catch(e) {
+    console.error('saveTable error:', e);
+    showToast('❌ שגיאה: ' + (e.message || 'בדוק חיבור אינטרנט'));
+  }
 }
 
 async function deleteTable(id) {
